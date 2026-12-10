@@ -1,4 +1,5 @@
 services:
+  # CSDL PostgreSQL
   db:
     image: postgres:16
     container_name: library-db
@@ -12,6 +13,18 @@ services:
       - library-data:/var/lib/postgresql/data
       # Lần chạy đầu tiên, Postgres tự chạy các file .sql trong db/ (schema.sql rồi seed.sql)
       - ./db:/docker-entrypoint-initdb.d:ro
+
+  # Ứng dụng Next.js (build từ Dockerfile)
+  app:
+    build: .
+    container_name: library-app
+    environment:
+      # Trong mạng Docker, app gọi CSDL bằng tên service "db"
+      DATABASE_URL: postgres://library:library@db:5432/library
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
 
 volumes:
   library-data:
