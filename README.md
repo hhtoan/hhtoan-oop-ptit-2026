@@ -2,25 +2,48 @@
 
 Bài tập lớn môn **Kỹ thuật Lập trình Hướng đối tượng**.
 
+> Tài liệu ôn thuyết trình (nghiệp vụ, thiết kế, code chạy thế nào khi bấm từng nút): [docs/THUYET-TRINH.md](docs/THUYET-TRINH.md)
+
 Công nghệ: Next.js (App Router) + TypeScript + Tailwind CSS + PostgreSQL (`pg`, SQL thuần, **không dùng ORM**).
 Việc chuyển dòng dữ liệu thành đối tượng do các lớp Repository tự làm.
 
 ## 1. Cài đặt và chạy
 
+Có 3 cách chạy. Chọn **một** trong ba.
+
+### Cách 1: Chạy toàn bộ bằng Docker (chỉ cần cài Docker)
+
+```bash
+docker compose up -d --build   # build app + chạy PostgreSQL; lần đầu tự nạp schema + dữ liệu mẫu
+```
+
+Mở http://localhost:3000. Lần build đầu mất vài phút.
+
+| Việc cần làm | Lệnh |
+| ------------ | ---- |
+| Xem log của app | `docker compose logs -f app` |
+| Dừng (giữ dữ liệu) | `docker compose down` |
+| Dừng và xóa sạch dữ liệu (lần chạy sau nạp lại dữ liệu mẫu) | `docker compose down -v` |
+| Sửa code xong, chạy lại bản mới | `docker compose up -d --build` |
+
+### Cách 2: Code ở máy, chỉ CSDL chạy trong Docker (tiện khi đang sửa code)
+
 Yêu cầu: Node.js 20 trở lên, Docker.
 
 ```bash
 npm install
-docker compose up -d     # chạy PostgreSQL; lần đầu tự chạy db/schema.sql + db/seed.sql
-npm run dev              # mở http://localhost:3000
+docker compose up -d db  # chỉ chạy PostgreSQL; lần đầu tự chạy db/schema.sql + db/seed.sql
+npm run dev              # mở http://localhost:3000, sửa code là tự cập nhật
 ```
+
+Hai cách trên đều dùng cổng 3000, nên đừng chạy `npm run dev` khi container `library-app` đang chạy.
 
 - Muốn xóa sạch và nạp lại dữ liệu mẫu: `npm run db:reset`
 - Dùng Postgres có sẵn (không dùng Docker): tạo file `.env` theo mẫu `.env.example` rồi chạy
   `psql "$DATABASE_URL" -f db/schema.sql -f db/seed.sql`
 - Kiểm tra code: `npm run lint`, `npm run build`
 
-### Dùng CSDL trên Supabase (thay cho Docker)
+### Cách 3: Dùng CSDL trên Supabase (không cần Docker)
 
 Project Supabase `library-oop` đã có sẵn bảng và dữ liệu mẫu. Các bảng đã bật RLS để chặn truy cập qua API công khai.
 App kết nối bằng user `postgres` nên không bị RLS chặn.
