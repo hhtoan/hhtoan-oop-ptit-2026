@@ -2,6 +2,8 @@
 
 Bài tập lớn môn **Kỹ thuật Lập trình Hướng đối tượng**.
 
+> Tài liệu ôn thuyết trình (nghiệp vụ, thiết kế, code chạy thế nào khi bấm từng nút): [docs/THUYET-TRINH.md](docs/THUYET-TRINH.md)
+
 Công nghệ: Next.js (App Router) + TypeScript + Tailwind CSS + PostgreSQL (`pg`, SQL thuần, **không dùng ORM**).
 Việc chuyển dòng dữ liệu thành đối tượng do các lớp Repository tự làm.
 
