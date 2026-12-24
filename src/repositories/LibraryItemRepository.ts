@@ -29,6 +29,7 @@ const SELECT_ITEMS = `
 export class LibraryItemRepository {
   private db: Queryable;
 
+  /** db mặc định là pool; truyền client khi cần chạy trong transaction. */
   constructor(db: Queryable = pool) {
     this.db = db;
   }
@@ -47,11 +48,13 @@ export class LibraryItemRepository {
     throw new Error(`Loại tài liệu không hợp lệ: ${row.item_type}`);
   }
 
+  /** Lấy toàn bộ tài liệu (sắp theo id). */
   async findAll(): Promise<LibraryItem[]> {
     const { rows } = await this.db.query<ItemRow>(`${SELECT_ITEMS} ORDER BY li.id`);
     return rows.map(LibraryItemRepository.toItem);
   }
 
+  /** Tìm tài liệu theo id; null nếu không có. */
   async findById(id: number): Promise<LibraryItem | null> {
     const { rows } = await this.db.query<ItemRow>(`${SELECT_ITEMS} WHERE li.id = $1`, [id]);
     return rows.length > 0 ? LibraryItemRepository.toItem(rows[0]) : null;
@@ -104,6 +107,7 @@ export class LibraryItemRepository {
     });
   }
 
+  /** Chỉ cập nhật cột status của tài liệu. */
   async updateStatus(item: LibraryItem): Promise<void> {
     await this.db.query("UPDATE library_items SET status = $1 WHERE id = $2", [
       item.getStatus(),
@@ -111,11 +115,13 @@ export class LibraryItemRepository {
     ]);
   }
 
+  /** Đếm tổng số tài liệu. */
   async countAll(): Promise<number> {
     const { rows } = await this.db.query<{ count: string }>("SELECT COUNT(*) FROM library_items");
     return Number(rows[0].count);
   }
 
+  /** Đếm số tài liệu theo trạng thái. */
   async countByStatus(status: ItemStatus): Promise<number> {
     const { rows } = await this.db.query<{ count: string }>(
       "SELECT COUNT(*) FROM library_items WHERE status = $1",

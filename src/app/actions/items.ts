@@ -47,6 +47,7 @@ export async function saveItemAction(formData: FormData): Promise<void> {
   }, errorPath);
 }
 
+/** Server Action: thủ thư xoá tài liệu (Librarian.deleteItem chặn nếu tài liệu đang được mượn). */
 export async function deleteItemAction(formData: FormData): Promise<void> {
   const librarian = await requireLibrarian();
   await runAndRedirect("/admin/items", async () => {

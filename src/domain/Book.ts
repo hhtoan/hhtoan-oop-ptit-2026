@@ -39,10 +39,12 @@ export class Book extends LibraryItem {
     return "Sách";
   }
 
+  /** Nhà xuất bản. */
   getPublisher(): string {
     return this.publisher;
   }
 
+  /** Năm xuất bản (có thể để trống). */
   getPublishYear(): number | null {
     return this.publishYear;
   }

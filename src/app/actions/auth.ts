@@ -6,6 +6,7 @@ import { readText, runAndRedirect } from "@/lib/actionResult";
 import { endSession, hashPassword, requireUser, startSession } from "@/lib/auth";
 import { UserRepository } from "@/repositories/UserRepository";
 
+/** Quay lại trang path kèm thông báo lỗi (dùng khi đăng nhập/đăng ký sai). */
 function failTo(path: string, message: string): never {
   redirect(`${path}?error=${encodeURIComponent(message)}`);
 }
@@ -41,6 +42,7 @@ export async function registerAction(formData: FormData): Promise<void> {
   redirect("/items");
 }
 
+/** Server Action: đăng xuất — xoá cookie phiên rồi chuyển về trang đăng nhập. */
 export async function logoutAction(): Promise<void> {
   await endSession();
   redirect("/login");

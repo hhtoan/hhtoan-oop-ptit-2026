@@ -21,10 +21,12 @@ export class Librarian extends User {
     return UserRole.LIBRARIAN;
   }
 
+  /** Thêm tài liệu mới (Book hoặc Magazine) vào thư viện. */
   addItem(item: LibraryItem): Promise<LibraryItem> {
     return new LibraryItemRepository().create(item);
   }
 
+  /** Cập nhật thông tin một tài liệu đã có. */
   updateItem(item: LibraryItem): Promise<void> {
     return new LibraryItemRepository().update(item);
   }
@@ -37,16 +39,19 @@ export class Librarian extends User {
     await new LibraryItemRepository().delete(itemId);
   }
 
+  /** Khoá tài khoản bạn đọc: bạn đọc bị khoá không thể gửi yêu cầu mượn. */
   lockReader(reader: Reader): Promise<void> {
     reader.setLocked(true);
     return new UserRepository().updateLocked(reader);
   }
 
+  /** Mở khoá tài khoản bạn đọc. */
   unlockReader(reader: Reader): Promise<void> {
     reader.setLocked(false);
     return new UserRepository().updateLocked(reader);
   }
 
+  /** Thống kê nhanh: tổng tài liệu, số đang mượn, số phiếu quá hạn. */
   async viewStatistics(): Promise<LibraryStatistics> {
     const itemRepository = new LibraryItemRepository();
     return {

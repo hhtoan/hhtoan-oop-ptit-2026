@@ -9,6 +9,7 @@ import { User } from "./User";
 export class Reader extends User {
   private locked: boolean;
 
+  /** Tạo bạn đọc; locked = true nghĩa là tài khoản đang bị khoá. */
   constructor(id: number, fullName: string, email: string, password: string, locked: boolean = false) {
     super(id, fullName, email, password);
     this.locked = locked;
@@ -18,10 +19,12 @@ export class Reader extends User {
     return UserRole.READER;
   }
 
+  /** Tài khoản có đang bị khoá không. */
   isLocked(): boolean {
     return this.locked;
   }
 
+  /** Đặt trạng thái khoá (Librarian.lockReader/unlockReader gọi). */
   setLocked(value: boolean): void {
     this.locked = value;
   }

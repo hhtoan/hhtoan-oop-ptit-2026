@@ -3,6 +3,7 @@ import { Notice } from "@/components/Notice";
 import { UserRole } from "@/domain/enums";
 import { requireUser } from "@/lib/auth";
 
+/** Trang hồ sơ: người dùng xem và cập nhật họ tên, email. */
 export default async function ProfilePage({ searchParams }: PageProps<"/profile">) {
   const user = await requireUser();
   const params = await searchParams;

@@ -10,6 +10,7 @@ import { LoanManager } from "@/services/LoanManager";
 
 const loanManager = new LoanManager();
 
+/** Đọc loanId từ form (input ẩn) và tải phiếu mượn tương ứng từ CSDL; báo lỗi nếu không tồn tại. */
 async function findLoan(formData: FormData): Promise<Loan> {
   const loan = await new LoanRepository().findById(readNumber(formData, "loanId") ?? 0);
   if (!loan) throw new Error("Không tìm thấy phiếu mượn");

@@ -3,6 +3,7 @@ import { Notice } from "@/components/Notice";
 import { requireLibrarian } from "@/lib/auth";
 import { UserRepository } from "@/repositories/UserRepository";
 
+/** Trang thủ thư: danh sách bạn đọc và nút khoá/mở khoá tài khoản. */
 export default async function AdminReadersPage({ searchParams }: PageProps<"/admin/readers">) {
   await requireLibrarian();
   const params = await searchParams;

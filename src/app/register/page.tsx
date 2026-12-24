@@ -2,6 +2,7 @@ import Link from "next/link";
 import { registerAction } from "@/app/actions/auth";
 import { Notice } from "@/components/Notice";
 
+/** Trang đăng ký tài khoản bạn đọc mới, gửi tới registerAction. */
 export default async function RegisterPage({ searchParams }: PageProps<"/register">) {
   const params = await searchParams;
   return (
