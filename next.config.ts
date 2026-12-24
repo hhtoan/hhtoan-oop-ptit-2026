@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Đóng gói app thành thư mục .next/standalone gọn nhẹ để chạy trong Docker
   output: "standalone",
+  // Không tự sinh file AGENTS.md khi chạy `next dev`
+  agentRules: false,
   // Cho phép mở dev server qua đường dẫn chuyển tiếp của GitHub Codespaces
   allowedDevOrigins: ["*.app.github.dev"],
   experimental: {
