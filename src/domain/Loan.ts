@@ -91,38 +91,47 @@ export class Loan {
     this.item.setStatus(ItemStatus.AVAILABLE);
   }
 
+  /** Mã phiếu mượn. */
   getId(): number {
     return this.id;
   }
 
+  /** Bạn đọc tạo phiếu. */
   getReader(): Reader {
     return this.reader;
   }
 
+  /** Tài liệu được mượn. */
   getItem(): LibraryItem {
     return this.item;
   }
 
+  /** Ngày gửi yêu cầu. */
   getRequestDate(): Date {
     return this.requestDate;
   }
 
+  /** Ngày mượn (khi được duyệt). */
   getBorrowDate(): Date | null {
     return this.borrowDate;
   }
 
+  /** Hạn trả. */
   getDueDate(): Date | null {
     return this.dueDate;
   }
 
+  /** Ngày trả thực tế. */
   getReturnDate(): Date | null {
     return this.returnDate;
   }
 
+  /** Tiền phạt đã chốt khi trả. */
   getFineAmount(): number {
     return this.fineAmount;
   }
 
+  /** Trạng thái phiếu: PENDING/BORROWED/RETURNED/REJECTED. */
   getStatus(): LoanStatus {
     return this.status;
   }

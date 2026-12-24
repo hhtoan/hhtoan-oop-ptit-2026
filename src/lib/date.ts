@@ -8,6 +8,7 @@ export function today(): Date {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate());
 }
 
+/** Trả về ngày mới = date + days (không sửa date gốc). */
 export function addDays(date: Date, days: number): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 }
@@ -29,6 +30,7 @@ export function formatDate(date: Date | null): string {
   return date ? date.toLocaleDateString("vi-VN") : "—";
 }
 
+/** Định dạng số tiền kiểu Việt Nam, ví dụ 30.000 đ. */
 export function formatMoney(amount: number): string {
   return amount.toLocaleString("vi-VN") + " đ";
 }

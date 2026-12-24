@@ -2,6 +2,7 @@ import Link from "next/link";
 import { loginAction } from "@/app/actions/auth";
 import { Notice } from "@/components/Notice";
 
+/** Trang đăng nhập: form email + mật khẩu, gửi tới loginAction. */
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
   return (

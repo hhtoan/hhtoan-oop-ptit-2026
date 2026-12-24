@@ -42,6 +42,7 @@ function detailText(item: LibraryItem): string {
   return "";
 }
 
+/** Trang thủ thư: form thêm/sửa tài liệu (?edit=id để sửa) và bảng danh sách tài liệu. */
 export default async function AdminItemsPage({ searchParams }: PageProps<"/admin/items">) {
   await requireLibrarian();
   const params = await searchParams;

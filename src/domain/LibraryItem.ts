@@ -41,30 +41,37 @@ export abstract class LibraryItem {
   /** Tên loại để hiển thị trên giao diện. */
   abstract getTypeName(): string;
 
+  /** Mã tài liệu. */
   getId(): number {
     return this.id;
   }
 
+  /** Tên tài liệu. */
   getTitle(): string {
     return this.title;
   }
 
+  /** Tác giả. */
   getAuthor(): string {
     return this.author;
   }
 
+  /** Thể loại. */
   getCategory(): string {
     return this.category;
   }
 
+  /** Trạng thái hiện tại: AVAILABLE hoặc BORROWED. */
   getStatus(): ItemStatus {
     return this.status;
   }
 
+  /** Đổi trạng thái (chỉ Loan/LoanManager gọi khi duyệt mượn và trả). */
   setStatus(status: ItemStatus): void {
     this.status = status;
   }
 
+  /** true nếu tài liệu đang có sẵn để mượn. */
   isAvailable(): boolean {
     return this.status === ItemStatus.AVAILABLE;
   }

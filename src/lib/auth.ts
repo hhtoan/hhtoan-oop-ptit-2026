@@ -10,15 +10,18 @@ import { UserRepository } from "@/repositories/UserRepository";
 // lưu id người dùng vào cookie. Mỗi trang đọc cookie để biết ai đang đăng nhập.
 const COOKIE_NAME = "userId";
 
+/** Băm mật khẩu bằng bcrypt (10 vòng) trước khi lưu CSDL. */
 export function hashPassword(password: string): string {
   return bcrypt.hashSync(password, 10);
 }
 
+/** Bắt đầu phiên: lưu id người dùng vào cookie httpOnly. */
 export async function startSession(user: User): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.set(COOKIE_NAME, String(user.getId()), { httpOnly: true, path: "/", sameSite: "lax" });
 }
 
+/** Kết thúc phiên: xoá cookie. */
 export async function endSession(): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.delete(COOKIE_NAME);

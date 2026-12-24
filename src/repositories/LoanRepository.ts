@@ -47,10 +47,12 @@ const SELECT_LOANS = `
 export class LoanRepository {
   private db: Queryable;
 
+  /** db mặc định là pool; truyền client khi cần chạy trong transaction. */
   constructor(db: Queryable = pool) {
     this.db = db;
   }
 
+  /** Chuyển 1 dòng kết quả SQL (đã JOIN users, items) thành đối tượng Loan đầy đủ. */
   private static toLoan(row: LoanRow): Loan {
     const reader = new Reader(row.reader_id, row.reader_name, row.reader_email,
       row.reader_password, row.reader_locked);
@@ -70,11 +72,13 @@ export class LoanRepository {
       row.return_date, Number(row.fine_amount), row.status as LoanStatus);
   }
 
+  /** Tìm phiếu mượn theo id; null nếu không có. */
   async findById(id: number): Promise<Loan | null> {
     const { rows } = await this.db.query<LoanRow>(`${SELECT_LOANS} WHERE l.id = $1`, [id]);
     return rows.length > 0 ? LoanRepository.toLoan(rows[0]) : null;
   }
 
+  /** Lịch sử mượn của một bạn đọc (mới nhất trước). */
   async findByReader(readerId: number): Promise<Loan[]> {
     const { rows } = await this.db.query<LoanRow>(
       `${SELECT_LOANS} WHERE l.reader_id = $1 ORDER BY l.id DESC`,
@@ -83,6 +87,7 @@ export class LoanRepository {
     return rows.map(LoanRepository.toLoan);
   }
 
+  /** Danh sách phiếu theo trạng thái (PENDING, BORROWED, ...). */
   async findByStatus(status: LoanStatus): Promise<Loan[]> {
     const { rows } = await this.db.query<LoanRow>(
       `${SELECT_LOANS} WHERE l.status = $1 ORDER BY l.id`,
@@ -109,6 +114,7 @@ export class LoanRepository {
     return rows.length > 0;
   }
 
+  /** Thêm phiếu mượn mới, trả về phiếu kèm id do CSDL sinh. */
   async create(loan: Loan): Promise<Loan> {
     const { rows } = await this.db.query<{ id: number }>(
       `INSERT INTO loans (reader_id, item_id, request_date, status)
@@ -120,6 +126,7 @@ export class LoanRepository {
     return created;
   }
 
+  /** Lưu lại các trường thay đổi của phiếu (ngày mượn, hạn trả, ngày trả, tiền phạt, trạng thái). */
   async update(loan: Loan): Promise<void> {
     const borrowDate = loan.getBorrowDate();
     const dueDate = loan.getDueDate();

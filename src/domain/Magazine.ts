@@ -39,10 +39,12 @@ export class Magazine extends LibraryItem {
     return "Tạp chí";
   }
 
+  /** Số phát hành (có thể để trống). */
   getIssueNumber(): number | null {
     return this.issueNumber;
   }
 
+  /** Kỳ phát hành, ví dụ: Hằng tháng. */
   getPublicationCycle(): string {
     return this.publicationCycle;
   }

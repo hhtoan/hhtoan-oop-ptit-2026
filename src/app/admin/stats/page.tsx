@@ -1,6 +1,7 @@
 import { LoanTable } from "@/components/LoanTable";
 import { requireLibrarian } from "@/lib/auth";
 
+/** Trang thủ thư: thống kê tổng số tài liệu, đang mượn, quá hạn (Librarian.viewStatistics). */
 export default async function AdminStatsPage() {
   const librarian = await requireLibrarian();
   const stats = await librarian.viewStatistics();

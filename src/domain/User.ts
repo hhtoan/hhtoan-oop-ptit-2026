@@ -12,6 +12,7 @@ export abstract class User {
   protected email: string;
   private password: string;
 
+  /** Khởi tạo thông tin chung của mọi người dùng; password là chuỗi băm bcrypt. */
   constructor(id: number, fullName: string, email: string, password: string) {
     this.id = id;
     this.fullName = fullName;
@@ -22,14 +23,17 @@ export abstract class User {
   /** Mỗi lớp con tự cho biết vai trò của mình. */
   abstract getRole(): UserRole;
 
+  /** Mã người dùng. */
   getId(): number {
     return this.id;
   }
 
+  /** Họ tên. */
   getFullName(): string {
     return this.fullName;
   }
 
+  /** Email đăng nhập. */
   getEmail(): string {
     return this.email;
   }

@@ -18,6 +18,7 @@ interface UserRow {
 export class UserRepository {
   private db: Queryable;
 
+  /** db mặc định là pool; truyền client khi cần chạy trong transaction. */
   constructor(db: Queryable = pool) {
     this.db = db;
   }
@@ -30,21 +31,25 @@ export class UserRepository {
     return new Reader(row.id, row.full_name, row.email, row.password_hash, row.is_locked);
   }
 
+  /** Tìm người dùng theo id (trả về Reader hoặc Librarian). */
   async findById(id: number): Promise<User | null> {
     const { rows } = await this.db.query<UserRow>("SELECT * FROM users WHERE id = $1", [id]);
     return rows.length > 0 ? UserRepository.toUser(rows[0]) : null;
   }
 
+  /** Tìm người dùng theo email (dùng khi đăng nhập/đăng ký). */
   async findByEmail(email: string): Promise<User | null> {
     const { rows } = await this.db.query<UserRow>("SELECT * FROM users WHERE email = $1", [email]);
     return rows.length > 0 ? UserRepository.toUser(rows[0]) : null;
   }
 
+  /** Tìm bạn đọc theo id; null nếu không có hoặc không phải bạn đọc. */
   async findReaderById(id: number): Promise<Reader | null> {
     const user = await this.findById(id);
     return user instanceof Reader ? user : null;
   }
 
+  /** Danh sách tất cả bạn đọc. */
   async findAllReaders(): Promise<Reader[]> {
     const { rows } = await this.db.query<UserRow>(
       "SELECT * FROM users WHERE role = $1 ORDER BY id",
@@ -63,6 +68,7 @@ export class UserRepository {
     return UserRepository.toUser(rows[0]) as Reader;
   }
 
+  /** Lưu họ tên và email mới. */
   async updateProfile(user: User): Promise<void> {
     await this.db.query("UPDATE users SET full_name = $1, email = $2 WHERE id = $3", [
       user.getFullName(),
@@ -71,6 +77,7 @@ export class UserRepository {
     ]);
   }
 
+  /** Lưu trạng thái khoá của bạn đọc. */
   async updateLocked(reader: Reader): Promise<void> {
     await this.db.query("UPDATE users SET is_locked = $1 WHERE id = $2", [
       reader.isLocked(),

@@ -22,6 +22,7 @@ function LoanButton({ loan, action, label, className }: {
   );
 }
 
+/** Trang thủ thư: duyệt/từ chối yêu cầu mượn, ghi nhận trả, xem danh sách quá hạn. */
 export default async function AdminLoansPage({ searchParams }: PageProps<"/admin/loans">) {
   await requireLibrarian();
   const params = await searchParams;

@@ -21,6 +21,7 @@ export async function runAndRedirect(
   redirect(target);
 }
 
+/** Gắn thêm tham số ?key=value (đã mã hoá) vào đường dẫn. */
 function withQuery(path: string, key: string, value: string): string {
   return path + (path.includes("?") ? "&" : "?") + key + "=" + encodeURIComponent(value);
 }

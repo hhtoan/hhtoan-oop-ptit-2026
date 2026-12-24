@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description: "Hệ thống quản lý thư viện trực tuyến - Bài tập lớn OOP",
 };
 
+/** Bố cục chung: thanh điều hướng hiển thị theo vai trò người dùng đang đăng nhập. */
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const user = await getCurrentUser();
 

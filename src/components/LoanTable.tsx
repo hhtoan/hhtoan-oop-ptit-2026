@@ -4,6 +4,7 @@ import type { Loan } from "@/domain/Loan";
 import { formatDate, formatMoney } from "@/lib/date";
 import { LOAN_STATUS_LABEL } from "@/lib/labels";
 
+/** Dữ liệu đầu vào của bảng phiếu mượn: danh sách phiếu và (tuỳ chọn) cột thao tác. */
 interface LoanTableProps {
   loans: Loan[];
   showReader?: boolean;

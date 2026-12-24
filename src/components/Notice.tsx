@@ -1,3 +1,4 @@
+/** Kiểu query string của trang (Next.js truyền vào qua searchParams). */
 type SearchParams = Record<string, string | string[] | undefined>;
 
 /** Hiển thị thông báo thành công (?message=) hoặc lỗi (?error=) trên URL. */
